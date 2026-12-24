@@ -93,7 +93,9 @@ jobs:
 
       - name: Build the test APK
         working-directory: apps/android/android
-        run: ./gradlew assembleRelease --no-daemon
+        # Only the ABIs this APK runs on: the owner's phone and the emulator below. The default adds
+        # two 32-bit ones, and the native code is compiled once per ABI.
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
 
       - name: Keep the APK
         uses: actions/upload-artifact@v6
