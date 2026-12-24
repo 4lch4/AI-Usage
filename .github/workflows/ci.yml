@@ -37,10 +37,13 @@ jobs:
       - name: Test
         run: bun test
 
+  # The builds below take 10 to 15 runner-minutes, so they wait for the 10-second Verify job.
+  #
   # Packages the Windows app the same way release.yml does, so a change that breaks the build shows
   # up on its PR instead of on release day. Electrobun only builds Windows on Windows.
   build-windows:
     name: Build Windows
+    needs: verify
     runs-on: windows-2025
     steps:
       - name: Checkout
@@ -70,6 +73,7 @@ jobs:
   # template signs it with the debug key, so it installs but cannot upgrade a properly signed release.
   build-android:
     name: Build Android
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
